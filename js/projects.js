@@ -1,73 +1,91 @@
+/* ══════════════════════════════════════════════════════════
+   PROJECTS DATA
+   Estrutura preparada para crescer: cada projeto tem um
+   "status" — 'published' (com página própria completa) ou
+   'locked' (aparece apenas como "Projeto em desenvolvimento").
+   Para publicar um novo projeto no futuro, basta trocar seu
+   status para 'published' e preencher os campos de conteúdo
+   (subtitle, intro, highlights, tech, value, github...).
+══════════════════════════════════════════════════════════ */
 const PROJECTS = [
   {
-    id: 'books',
-    emoji: '📚',
-    area: 'Literatura & Marketing',
-    title: 'Livros & Estratégia de Marketing',
-    desc: 'Análise exploratória de preço, formato, avaliações e gênero literário para identificar padrões de desempenho comercial em mais de 11.000 livros.',
-    tags: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
-    github: 'https://github.com/AleCecilio',
-    intro: 'Este projeto investiga como fatores como formato (físico vs. digital), gênero literário, número de páginas e avaliações dos leitores se relacionam com o preço e o desempenho comercial de livros.',
-    questions: ['Livros mais bem avaliados são mais caros?', 'Qual formato (e-book vs. físico) tem melhor custo-benefício em avaliações?', 'Existe correlação entre número de páginas e avaliação média?', 'Quais gêneros têm maior dispersão de preços?'],
-    source: 'Kaggle — Books Dataset (Goodreads). Aproximadamente 11.000 livros com avaliações, preços, formatos e gêneros literários.',
-    methodology: 'Limpeza e tratamento de dados com Pandas, análise exploratória com estatísticas descritivas, correlação de Pearson entre variáveis numéricas e segmentação por gênero e formato com visualizações em Seaborn e Matplotlib.',
-    insights: ['Livros de autoajuda têm os maiores preços médios, enquanto clássicos literários têm os menores.', 'E-books têm avaliação média aproximadamente 0,3 pontos menor que físicos na mesma categoria.', 'Existe correlação fraca (r = 0,12) entre número de páginas e avaliação média.', 'Livros entre 300 e 400 páginas concentram as melhores avaliações médias.'],
+    id: 'entertainment-industry-performance-analysis',
+    status: 'published',
+    area: 'Cinema & Literatura · Ciência de Dados',
+    title: 'Entertainment Industry Performance Analysis',
+    subtitle: 'Cinema vs. Literatura: volume, qualidade e rentabilidade na indústria do entretenimento',
+    desc: 'Catálogo unificado de cinema (TMDB) e literatura (Goodreads) para comparar volume de produção, qualidade percebida e retorno financeiro entre as duas indústrias, do dado bruto ao dashboard.',
+    tags: ['Python', 'Pandas & NumPy', 'SciPy', 'Matplotlib & Seaborn', 'Plotly', 'SQLAlchemy / SQLite', 'Power BI'],
+    github: 'https://github.com/AleCecilio/entertainment_industry_performance_analysis',
+    intro: 'O projeto parte de uma pergunta central: produzir mais conteúdo significa produzir conteúdo melhor? Para investigar isso, uni em um catálogo único dois universos de dados raramente comparados diretamente — filmes (TMDB Movies Dataset) e livros (Goodreads) — harmonizando esquemas heterogêneos em um modelo canônico comum. A partir daí, construí uma pipeline analítica completa: da engenharia de dados bruta a um dashboard interativo de negócio, passando por um processo estruturado de análise exploratória em três camadas — univariada, bivariada e multivariada — com tratamento estatístico de outliers e testes de significância.',
+    highlights: [
+      {
+        title: 'Cinema: economia mais volátil com a escala',
+        text: 'O volume de blockbusters cresceu de forma explosiva a partir dos anos 1990, mas o ROI mediano seguiu o caminho oposto: a década de 1910 teve o maior retorno mediano (3.500%), contra apenas 75% nos anos 2000 — o auge em volume de produção.'
+      },
+      {
+        title: 'O quadrante mágico dos gêneros',
+        text: 'Cruzando nota mediana do público com ROI mediano por gênero, quatro perfis se destacam: Horror une nota baixa a ROI alto, o gênero mais eficiente financeiramente; Animation e Documentary conseguem o raro equilíbrio entre boa crítica e boa rentabilidade; Drama e History são bem avaliados, mas historicamente menos lucrativos.'
+      },
+      {
+        title: 'Cinema é mais polarizado que a literatura',
+        text: 'No cinema, a distância entre o gênero mais bem avaliado (Documentary) e o pior avaliado (Horror) passa de 11 pontos. Na literatura, a diferença entre os extremos do top 10 é inferior a 2 pontos — o público de livros avalia os gêneros de forma bem mais homogênea.'
+      },
+      {
+        title: 'O "efeito bolha" de qualidade',
+        text: 'Mais volume de obras não reduz a nota média dos livros, que se mantém estável entre 73 e 75 pontos independentemente do gênero. Já os filmes operam historicamente em um patamar mais baixo (60–62 pontos) e com maior variância nos extremos de volume.'
+      },
+      {
+        title: 'Livros geram uma cauda de engajamento mais longa',
+        text: 'Apesar de medianas de avaliação parecidas, a dispersão do volume de votos em livros é muito mais extrema: best-sellers literários atingem picos de engajamento absoluto que superam os maiores blockbusters do cinema.'
+      },
+    ],
+    value: [
+      'Engenharia de dados ponta a ponta: harmonização de dois esquemas heterogêneos em um catálogo unificado, com persistência em Parquet e SQLite.',
+      'Análise exploratória estruturada em três camadas (univariada, bivariada, multivariada), incluindo testes estatísticos e tratamento de outliers via IQR.',
+      'Criação de features de negócio (score global, engajamento, quadrante de popularidade) a partir de dados brutos.',
+      'Storytelling analítico orientado a decisão, consolidado em notebooks de analytics de negócio e um dashboard interativo de 4 páginas em Power BI.',
+      'Organização do projeto em módulos Python reutilizáveis, pensados para atender tanto o pipeline de livros quanto o de filmes.',
+    ],
+    ctaText: 'Quer ver a pipeline completa, os 20 notebooks e o dashboard interativo? O repositório reúne todo o código, os gráficos e o relatório completo da análise.',
   },
-  {
-    id: 'economia',
-    emoji: '📈',
-    area: 'Economia Brasileira',
-    title: 'Inflação & Poder de Compra no Brasil',
-    desc: 'Evolução do IPCA, salário mínimo e poder de compra real do trabalhador entre 2000 e 2024, com dados públicos do Banco Central e IBGE.',
-    tags: ['Python', 'Pandas', 'Matplotlib', 'API Bacen'],
-    github: 'https://github.com/AleCecilio',
-    intro: 'Investigação da relação entre inflação acumulada (IPCA) e reajuste do salário mínimo para entender se o poder de compra do trabalhador brasileiro cresceu ou encolheu nas últimas duas décadas.',
-    questions: ['O salário mínimo cresceu acima da inflação nos últimos 24 anos?', 'Quais períodos registraram maior perda de poder de compra?', 'Como a inflação impactou diferentes categorias de consumo?', 'Qual o valor do salário mínimo de 2000 em reais de 2024?'],
-    source: 'API do Banco Central do Brasil (SGS), IBGE — séries históricas do IPCA, dados de salário mínimo do Ministério do Trabalho e Emprego.',
-    methodology: 'Coleta via APIs públicas, deflacionamento de séries históricas, cálculo de índice de poder de compra real e visualizações de séries temporais com anotações de eventos históricos relevantes.',
-    insights: ['O salário mínimo real cresceu cerca de 120% entre 2003 e 2015, o maior ganho da história recente.', 'Entre 2016 e 2024, o ganho real foi de apenas 8%, com períodos de perda efetiva.', 'A inflação de 2021–2022 (IPCA ~10%) consumiu parte dos reajustes do período anterior.', 'Alimentos e energia são os grupos que mais pressionam o orçamento das famílias de baixa renda.'],
-  },
-  {
-    id: 'f1',
-    emoji: '🏎️',
-    area: 'Esportes & Estratégia',
-    title: 'Fórmula 1 — Estratégia de Pit Stop',
-    desc: 'Análise de pit stops, estratégias de pneus e performance em corridas de F1 (2018–2023) para identificar padrões de vitória e tomadas de decisão estratégica.',
-    tags: ['Python', 'Pandas', 'FastF1', 'Seaborn'],
-    github: 'https://github.com/AleCecilio',
-    intro: 'Usando a biblioteca FastF1 com dados oficiais de telemetria, este projeto analisa como as equipes utilizam estratégia de pit stops para obter vantagem competitiva em corridas.',
-    questions: ['Equipes com menos pit stops vencem mais corridas?', 'Qual o tempo médio de pit stop por equipe nos últimos 5 anos?', 'Estratégia de 1 stop vs. 2 stops: quando cada uma é mais eficiente?', 'Existe correlação entre posição no grid e número de pit stops realizados?'],
-    source: 'FastF1 API (dados oficiais da F1), Ergast API — resultados históricos de corridas, dados de compostos de pneus (Pirelli).',
-    methodology: 'Extração de dados via FastF1, limpeza e normalização de tempos de pit stop, análise comparativa por equipe e circuito, segmentação por tipo de estratégia e visualizações com Seaborn.',
-    insights: ['Mercedes e Red Bull têm os tempos médios de pit stop mais consistentes, abaixo de 2,4 segundos.', 'Circuitos de rua (Monaco, Baku) favorecem estratégias de 1 stop pela dificuldade de ultrapassagem.', 'A correlação entre posição no grid e número de paradas é significativa (r = 0,67).', 'Em 68% das corridas analisadas, o vencedor realizou o pit stop mais cedo que os principais rivais.'],
-  },
-  {
-    id: 'cinema',
-    emoji: '🎬',
-    area: 'Cinema & Cultura',
-    title: 'Cinema — Crítica vs. Público',
-    desc: 'Comparação entre avaliações de críticos especializados e do público geral, mapeando divergências por gênero, década e orçamento.',
-    tags: ['Python', 'Pandas', 'Seaborn', 'Matplotlib'],
-    github: 'https://github.com/AleCecilio',
-    intro: 'Cinema é arte subjetiva — mas os dados revelam padrões objetivos. Este projeto analisa a divergência entre crítica especializada e opinião do público, identificando onde esse gap é mais pronunciado.',
-    questions: ['Filmes premiados (Oscar) têm avaliação do público proporcional à crítica?', 'Quais gêneros têm maior divergência entre crítica e público?', 'A avaliação do público se afastou da crítica nas últimas décadas?', 'Filmes de nicho têm maior divergência que blockbusters?'],
-    source: 'Kaggle — IMDb Dataset (1M+ filmes), scores do Rotten Tomatoes e Metacritic.',
-    methodology: 'Merge de múltiplas fontes, cálculo de índice de divergência crítica/público, análise por gênero, década e orçamento, e heatmaps de correlação com Seaborn.',
-    insights: ['Filmes de terror têm a maior divergência: o público avalia, em média, 18 pontos acima da crítica.', 'Dramas históricos e filmes de arte têm crítica muito acima do público (+22 pontos em média).', 'A divergência cresceu cerca de 30% entre 2000 e 2023, indicando polarização de gosto.', 'Filmes com orçamento acima de US$ 100 milhões têm avaliação de público maior que a crítica em 73% dos casos.'],
-  },
+  { id: 'books', status: 'locked' },
+  { id: 'economia', status: 'locked' },
+  { id: 'f1', status: 'locked' },
 ];
 
+/* ══════════════════════════════════════════════════════════
+   ÍCONES (inline SVG — sem emojis)
+══════════════════════════════════════════════════════════ */
+const ICON_LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+const ICON_ARROW = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+const ICON_EXTERNAL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>`;
+const ICON_GITHUB = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`;
+
+/* ══════════════════════════════════════════════════════════
+   RENDER — cards
+══════════════════════════════════════════════════════════ */
 function renderCard(p) {
+  if (p.status === 'locked') {
+    return `
+      <div class="project-card project-card-locked" aria-disabled="true">
+        <div class="locked-inner">
+          <span class="locked-icon">${ICON_LOCK}</span>
+          <span class="locked-label">Projeto em desenvolvimento</span>
+        </div>
+      </div>
+    `;
+  }
+
   return `
-    <div class="project-card" onclick="openProject('${p.id}')">
-      <span class="card-emoji">${p.emoji}</span>
+    <div class="project-card" onclick="openProject('${p.id}')" role="button" tabindex="0">
       <div class="card-area">${p.area}</div>
       <h3 class="card-title">${p.title}</h3>
       <p class="card-desc">${p.desc}</p>
       <div class="card-tags">
         ${p.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}
       </div>
-      <span class="card-cta">Ver projeto <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      <span class="card-cta">Ver projeto ${ICON_ARROW}</span>
     </div>
   `;
 }
@@ -75,64 +93,77 @@ function renderCard(p) {
 function renderProjects() {
   const home = document.getElementById('homeProjectsGrid');
   const all  = document.getElementById('allProjectsGrid');
-  if (home) home.innerHTML = PROJECTS.slice(0, 2).map(renderCard).join('');
+  if (home) home.innerHTML = PROJECTS.slice(0, 3).map(renderCard).join('');
   if (all)  all.innerHTML  = PROJECTS.map(renderCard).join('');
 }
 
+/* ══════════════════════════════════════════════════════════
+   RENDER — página individual do projeto
+══════════════════════════════════════════════════════════ */
 function openProject(id) {
-  const p = PROJECTS.find(x => x.id === id);
+  const p = PROJECTS.find(x => x.id === id && x.status === 'published');
   if (!p) return;
 
   document.getElementById('detailContent').innerHTML = `
     <div class="detail-hero">
-      <span class="detail-emoji">${p.emoji}</span>
       <div class="detail-area">${p.area}</div>
       <h1 class="detail-title">${p.title}</h1>
-      <div class="card-tags">${p.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}</div>
+      <p class="detail-subtitle">${p.subtitle}</p>
+      <div class="detail-hero-actions">
+        <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-green">
+          Ver projeto no GitHub ${ICON_EXTERNAL}
+        </a>
+        <button class="btn btn-outline" onclick="go('projects')">Voltar para projetos</button>
+      </div>
     </div>
 
     <div class="detail-body">
       <div class="detail-content">
         <div class="detail-block">
-          <h3>📋 Introdução</h3>
+          <h3>Sobre o projeto</h3>
           <p>${p.intro}</p>
         </div>
+
         <div class="detail-block">
-          <h3>❓ Perguntas de Negócio</h3>
-          <ul>${p.questions.map(q => `<li>${q}</li>`).join('')}</ul>
+          <h3>Principais análises e achados</h3>
+          <div class="highlight-list">
+            ${p.highlights.map(h => `
+              <div class="insight-item">
+                <strong>${h.title}</strong>
+                <span>${h.text}</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
+
         <div class="detail-block">
-          <h3>🗄 Fonte dos Dados</h3>
-          <p>${p.source}</p>
+          <h3>O que este projeto evidencia</h3>
+          <ul>${p.value.map(v => `<li>${v}</li>`).join('')}</ul>
         </div>
-        <div class="detail-block">
-          <h3>⚙️ Metodologia</h3>
-          <p>${p.methodology}</p>
-        </div>
-        <div class="viz-placeholder">
-          <div class="vp-icon">📊</div>
-          <p><strong>Visualizações / Dashboard</strong>Em desenvolvimento — será adicionado ao repositório em breve.</p>
-        </div>
-        <div class="detail-block">
-          <h3>💡 Principais Insights</h3>
-          ${p.insights.map(i => `<div class="insight-item">${i}</div>`).join('')}
+
+        <div class="detail-cta-block">
+          <h3>Explore o projeto completo</h3>
+          <p>${p.ctaText}</p>
+          <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-green">
+            ${ICON_GITHUB} Acessar repositório no GitHub
+          </a>
         </div>
       </div>
 
       <div class="detail-sidebar">
         <div class="sidebar-block">
-          <h4>Ferramentas utilizadas</h4>
+          <h4>Tecnologias &amp; Ferramentas</h4>
           <div class="sidebar-tags">${p.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}</div>
         </div>
         <div class="sidebar-block">
           <h4>Repositório</h4>
-          <a href="${p.github}" target="_blank" class="btn btn-green" style="width:100%;justify-content:center;display:flex">
-            Ver no GitHub →
+          <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-green" style="width:100%;justify-content:center;display:flex">
+            Ver no GitHub
           </a>
         </div>
         <div class="sidebar-block">
           <h4>Status</h4>
-          <div class="status-badge"><span class="status-dot"></span>Em desenvolvimento</div>
+          <div class="status-badge"><span class="status-dot"></span>Projeto concluído</div>
         </div>
       </div>
     </div>
