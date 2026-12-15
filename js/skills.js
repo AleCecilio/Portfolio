@@ -1,12 +1,14 @@
 const SKILLS = [
   'Python',
   'Pandas',
-  'NumPy',
-  'Scikit-learn',
-  'Matplotlib',
-  'Seaborn',
-  'PostgreSQL',
+  'Scikit-Learn',
+  'SQL',
   'MySQL',
+  'PostgreSQL',
+  'SQL Server',
+  'Oracle SQL',
+  'Machine Learning',
+  'Power BI',
 ];
 
 function renderSkills() {
